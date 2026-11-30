@@ -52,3 +52,9 @@
 - Gelbe Seiten "Niktos" + Ludwigsburg: i dalje 0 Treffer (15 dana nakon potvrde 13.11.) → Nikola: provjeriti mail Verlaga ili nazvati podršku.
 - Das Örtliche "Niktos" Ludwigsburg: i dalje nema unosa → Nikola zove Verlag Karl Leitermeier (0711 66780, Auftrag 1581985).
 - Sljedeće: philippritschel.de provjera 4.12.; snapshot ~10.12.2026 (prve impresije "webdesign <ort>", CTR članka o cijenama).
+
+## 30.11.2026 – GSC čistoća indeksa
+- Izvještaj: `Izvjestaji/Niktos/seo/2026-11-30_gsc-ciscenje.md`. Svih 51 URL-ova iz sitemapa indeksirano (API, canonical = vlastiti URL), sitemap Erfolgreich, ručne mjere i sigurnosni problemi: nema.
+- Stari ostaci u indeksu: 14 stranica deutsch-richtig-demo.niktos.com + /cookie-richtlinie-eu/ (301 na /datenschutzerklaerung/, recrawl zatražen 30.11.). Oboje je u GSC Uklanjanja već od 02.11.2026 ("Vorübergehend entfernt", vrijedi ~6 mj.).
+- Hostinger (provjereno 30.11.): deutsch-richtig-demo.niktos.com više ne postoji (nema websitea/subdomene, DNS se ne razrješava) → Google ga trajno izbacuje sam. Mapa `public_html/deutsch-richtig/` (Lovable projekt) NIJE taj demo i ostaje netaknuta (pravilo: ne dirati).
+- Otvoreno (čeka OK): jedno-skok www → apex 301 u `.htaccess`; opcionalno 301 za `/index.html` i stare WP query parametre.
