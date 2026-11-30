@@ -59,3 +59,12 @@
 - Hostinger (provjereno 30.11.): deutsch-richtig-demo.niktos.com više ne postoji (nema websitea/subdomene, DNS se ne razrješava) → Google ga trajno izbacuje sam. Mapa `public_html/deutsch-richtig/` (Lovable projekt) NIJE taj demo i ostaje netaknuta (pravilo: ne dirati).
 - Otvoreno (čeka OK): jedno-skok www → apex 301 u `.htaccess`; opcionalno 301 za `/index.html` i stare WP query parametre.
 - 30.11.2026 (Nikola, izričito): mapa `public_html/deutsch-richtig/` (stari Lovable izvorni kod, javno čitljiv npr. package.json) **obrisana** preko hPanel File Managera u koš za smeće (Trash bin, ne trajno). Provjera: API "Directory does not exist", /deutsch-richtig/ i /deutsch-richtig/package.json → 404, niktos.com → 200.
+
+## 30.11.2026 – Status to-do (Gmail + javne provjere)
+- 11880: Nikola je 28.11. odbio ponudu Uwe Franza (mail). Franz: "Tür geschlossen", besplatni unos ostaje samo s nazivom/mjestom, bez linkova na partnerske portale. → ZATVORENO.
+- Gelbe Seiten: i dalje 0 Treffer (17 dana nakon potvrde 13.11.), nikakav mail od Verlaga osim potvrde. → nazvati podršku.
+- Das Örtliche: i dalje nema unosa, nikakav novi mail. → nazvati Verlag Karl Leitermeier (0711 66780, Auftrag 1581985).
+- Bing Maps: još bez kartice (samo adresna točka). Nema maila od Bing Places. → "Sync with Google" u Bing Places.
+- Apple Business / Yelp: nema maila → nije napravljeno.
+- NOVO (GSC mail 25.11.): "Metapodaci slike" – 3 nekritična upozorenja: nedostaje `license`, nedostaje `acquireLicensePage`, nevažeća vrsta objekta za `creator` (ImageObject). → popraviti u `scripts/build.js`/`src/components.js` (imageObject).
+- Facebook stranica (side session 24.11.): status nepoznat, link na stranicu (sameAs/footer) još nije dodan.
