@@ -58,3 +58,4 @@
 - Stari ostaci u indeksu: 14 stranica deutsch-richtig-demo.niktos.com + /cookie-richtlinie-eu/ (301 na /datenschutzerklaerung/, recrawl zatražen 30.11.). Oboje je u GSC Uklanjanja već od 02.11.2026 ("Vorübergehend entfernt", vrijedi ~6 mj.).
 - Hostinger (provjereno 30.11.): deutsch-richtig-demo.niktos.com više ne postoji (nema websitea/subdomene, DNS se ne razrješava) → Google ga trajno izbacuje sam. Mapa `public_html/deutsch-richtig/` (Lovable projekt) NIJE taj demo i ostaje netaknuta (pravilo: ne dirati).
 - Otvoreno (čeka OK): jedno-skok www → apex 301 u `.htaccess`; opcionalno 301 za `/index.html` i stare WP query parametre.
+- 30.11.2026 (Nikola, izričito): mapa `public_html/deutsch-richtig/` (stari Lovable izvorni kod, javno čitljiv npr. package.json) **obrisana** preko hPanel File Managera u koš za smeće (Trash bin, ne trajno). Provjera: API "Directory does not exist", /deutsch-richtig/ i /deutsch-richtig/package.json → 404, niktos.com → 200.
