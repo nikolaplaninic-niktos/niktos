@@ -70,7 +70,7 @@ function graph(page) {
   const items = [business, person, website, {
     '@type': page.pageType || 'WebPage', '@id': url + '#webpage', url, name: page.title, description: page.description,
     inLanguage: 'de-DE', isPartOf: { '@id': site.url + '/#website' }, about: { '@id': BUSINESS_ID },
-    primaryImageOfPage: { '@type': 'ImageObject', url: abs(page.ogImage || DEFAULT_OG), contentUrl: abs(page.ogImage || DEFAULT_OG), width: 1200, height: 630, caption: page.ogTitle || page.title, creator: { '@id': BUSINESS_ID }, ...(M.credit || {}) },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(page.ogImage || DEFAULT_OG), contentUrl: abs(page.ogImage || DEFAULT_OG), width: 1200, height: 630, caption: page.ogTitle || page.title, ...C.imageRights() },
     dateModified: TODAY,
     ...(page.crumbs ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
   }];

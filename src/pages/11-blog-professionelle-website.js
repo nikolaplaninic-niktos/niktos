@@ -174,7 +174,7 @@ module.exports = {
   schema: [FAQ.schema, {
     '@type': 'BlogPosting', '@id': site.url + path + '#article',
     headline: H1, description: 'Warum Unternehmen 2026 eine professionelle Website brauchen – mit Fokus auf lokale Suche, KI-Suche, Vertrauen, Kosten und einer praktischen Checkliste.',
-    image: { '@type': 'ImageObject', url: site.url + '/assets/img/og-blog-professionelle-website.jpg', width: 1200, height: 630 },
+    image: { '@type': 'ImageObject', url: site.url + '/assets/img/og-blog-professionelle-website.jpg', width: 1200, height: 630, ...C.imageRights() },
     datePublished: PUBLISHED + 'T09:00:00+02:00', dateModified: PUBLISHED + 'T09:00:00+02:00',
     author: { '@id': site.url + '/#nikola-planinic' }, publisher: { '@id': site.url + '/#business' },
     mainEntityOfPage: { '@id': site.url + path + '#webpage' }, isPartOf: { '@id': site.url + '/blog/#blog' },

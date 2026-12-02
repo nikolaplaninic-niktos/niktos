@@ -16,6 +16,12 @@ function img(key, { sizes = '100vw', cls = '', eager = false, alt, style = '' } 
 }
 const hasImg = (key) => !!M.photos[key];
 
+/** Rights fields for every ImageObject (Google Images "Lizenzierbar": creator as Person, license + acquireLicensePage). */
+const imageRights = () => ({
+  creator: { '@type': 'Person', name: site.owner, url: site.url + '/ueber-mich/' }, ...(M.credit || {}),
+  license: site.url + '/impressum/#urheberrecht', acquireLicensePage: site.url + '/kontakt/',
+});
+
 /** schema.org ImageObject for a manifest photo (largest variant) – with creator + credit for Google Images. */
 function imageObject(key) {
   const p = M.photos[key];
@@ -25,7 +31,7 @@ function imageObject(key) {
   return {
     '@type': 'ImageObject', '@id': `${url}#image`, url, contentUrl: url, width: w, height: Math.round(w * p.ratio),
     encodingFormat: 'image/webp', name: p.alt, caption: p.caption || p.alt, inLanguage: 'de-DE',
-    creator: { '@id': site.url + '/#business' }, ...(M.credit || {}),
+    ...imageRights(),
   };
 }
 
@@ -647,4 +653,4 @@ const consent = () => {
 </div>`;
 };
 
-module.exports = { SHOW_PHOTO, consent, avatar, imageObject, builder, illuChat, illuStatus, illuDesign, factsCard, aioCard, rotator, allInOne, esc, euro, img, hasImg, icon, logoMark, startBtn, waBtn, telBtn, ticks, sticker, arrowNote, scribbleArrow, breadcrumb, head, pageHero, marquee, serviceCards, features, steps, processSteps, pricing, compareTable, faq, ctaBand, portrait, browser, projects, mapCard, area, serp, funnel, funnelDialog, contactForm, contactCards };
+module.exports = { SHOW_PHOTO, imageRights, consent, avatar, imageObject, builder, illuChat, illuStatus, illuDesign, factsCard, aioCard, rotator, allInOne, esc, euro, img, hasImg, icon, logoMark, startBtn, waBtn, telBtn, ticks, sticker, arrowNote, scribbleArrow, breadcrumb, head, pageHero, marquee, serviceCards, features, steps, processSteps, pricing, compareTable, faq, ctaBand, portrait, browser, projects, mapCard, area, serp, funnel, funnelDialog, contactForm, contactCards };

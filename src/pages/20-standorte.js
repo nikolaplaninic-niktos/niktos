@@ -77,6 +77,7 @@ function townPage(t) {
   const FAQ = C.faq([
     [`Kommen Sie für ein Erstgespräch nach ${t.name}?`, `Ja, gern. Bis zum ${t.dest} sind es ${de(t.km)} km, ohne Stau rund ${t.min} Minuten. Alternativ treffen wir uns in Ludwigsburg oder per Video-Call.`],
     ...t.faq,
+    [`Was kostet eine Website für einen Betrieb in ${short(t)}?`, `Es gelten dieselben Festpreise wie in Ludwigsburg: ab ${C.euro(site.packages[0].price)} für eine kompakte Website, ab ${C.euro(site.packages[1].price)} für eine SEO-Website mit bis zu 10 Seiten. Was einmalig und was laufend anfällt, erklärt der Ratgeber <a href="/blog/was-kostet-eine-website/">Was kostet eine Website?</a>`],
   ], { title: `Fragen aus ${short(t)}`, eyebrow: `Webdesign ${t.name}` });
   const near = nearest(t);
   return {

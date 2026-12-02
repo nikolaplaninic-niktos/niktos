@@ -5,16 +5,19 @@ const { icon } = C;
 const path = '/blog/was-kostet-eine-website/';
 const crumbs = [{ name: 'Startseite', url: '/' }, { name: 'Blog', url: '/blog/' }, { name: 'Was kostet eine Website?', url: path }];
 const PUBLISHED = '2026-11-13';
-const MODIFIED = '2026-11-24';
+const MODIFIED = '2026-12-02';
 const H1 = 'Was kostet eine Website? Preise, laufende Kosten und worauf es ankommt';
 const [L, B, D] = site.packages;
 const eur = C.euro;
 const care = `ab ${site.care.price} € ${site.care.unit}`;
+const year = site.care.price * 12; // Care im Jahr
+const first = (p) => eur(p.price + year);
 
 const toc = [
   ['kurz', 'Das Wichtigste in Kürze'],
   ['preisfaktoren', 'Was bestimmt den Preis?'],
   ['laufende-kosten', 'Einmalige und laufende Kosten'],
+  ['im-jahr', 'Was kostet eine Homepage im Jahr?'],
   ['pakete', 'Die drei Pakete im Überblick'],
   ['vergleich', 'Baukasten, Einzelanbieter oder Agentur?'],
   ['angebote', 'Worauf Sie bei Angeboten achten sollten'],
@@ -25,6 +28,9 @@ const FAQ = C.faq([
   ['Was kostet eine einfache Website für einen Handwerker oder Selbstständigen?', `Bei Niktos startet eine professionelle Website mit bis zu drei Seiten ab ${eur(L.price)} (Paket ${L.name}). Wer zusätzlich bei Google gefunden werden will, braucht mehr Seiten und SEO-Texte. Das ist im Paket ${B.name} ab ${eur(B.price)} enthalten.`],
   ['Gibt es versteckte Kosten?', `Nein. Der Festpreis im Angebot ist der Preis, den Sie für die Erstellung zahlen. Nach dem Launch kümmert sich Niktos um Hosting, Domain, SSL, Updates, Backups und kleine Änderungen, im Care-Paket ${care}.`],
   ['Warum ist eine individuelle Website teurer als ein Baukasten?', 'Beim Baukasten bezahlen Sie mit Ihrer eigenen Zeit und bekommen eine Standardvorlage. Bei einer individuellen Website entstehen Konzept, Design, Texte und Technik passend zu Ihrem Unternehmen, und nach dem Start kümmert sich jemand um Betrieb und Änderungen.'],
+  ['Was kostet eine Homepage im Jahr?', `Nach der Erstellung fallen bei Niktos im Care-Paket ab ${site.care.price} € im Monat an, also ab ${eur(year)} im Jahr. Darin sind Hosting, Domain, SSL, Updates, Backups und kleine Änderungen enthalten. Im ersten Jahr kommt der einmalige Festpreis für die Erstellung dazu, zum Beispiel ${first(L)} insgesamt mit dem Paket ${L.name}.`],
+  ['Was kostet eine Internetseite oder Webseite?', `Website, Homepage, Webseite und Internetseite meinen im Alltag dasselbe. Die Preise sind deshalb gleich: bei Niktos ab ${eur(L.price)} für eine kompakte Seite, ab ${eur(B.price)} für eine SEO-Website mit bis zu 10 Seiten und ab ${eur(D.price)} für große Projekte mit Regionen-Seiten.`],
+  ['Was kostet ein Onlineshop?', 'Ein Onlineshop oder ein Buchungssystem hängt stark von der Zahl der Produkte, den Zahlungsarten und dem Versand ab. Deshalb gibt es dafür keinen Pauschalpreis, sondern nach einem kurzen Gespräch ein Festpreis-Angebot.'],
   ['Muss ich die Website auf einmal bezahlen?', 'Nein. Üblich sind 50 % zum Projektstart und 50 % zum Launch. Bei größeren Projekten ist auch eine Aufteilung in drei Raten möglich.'],
   ['Wie lange dauert es, bis meine Website online ist?', `Je nach Paket zwischen ca. 1 und 6 Wochen: ${L.name} ${L.time}, ${B.name} ${B.time}, ${D.name} ${D.time}. Einen verbindlichen Zeitplan bekommen Sie mit dem Angebot.`],
 ], { title: 'Häufige Fragen zu Website-Kosten', panel: false, id: 'faq' });
@@ -36,7 +42,7 @@ const article = `
   <p>Eine professionelle Website für Selbstständige und kleine Unternehmen kostet bei Niktos zwischen <b>${eur(L.price)} und ${eur(D.price)}</b>, je nach Umfang. Nach dem Launch kommen laufende Kosten für Hosting, Domain und Wartung dazu: im Care-Paket <b>${care}</b>. Entscheidend ist nicht der niedrigste Preis, sondern was im Preis steckt: Design, Texte, Technik, SEO und was nach dem Start passiert. Viele Anbieter nennen online gar keinen Preis. Bei Niktos stehen die Festpreise offen auf der <a href="/preise/">Preisseite</a>.</p>
 </div>
 
-<p>„Was kostet eigentlich eine Homepage?“ Das ist meist die erste Frage, bevor es um Design oder Inhalte geht. Die ehrliche Antwort lautet: Es kommt darauf an. In diesem Artikel zeige ich, worauf es ankommt, welche Kosten einmalig und welche laufend anfallen und welche Fragen Sie jedem Anbieter stellen sollten, egal ob Sie es Website oder Homepage nennen.</p>
+<p>„Was kostet eigentlich eine Homepage?“ Das ist meist die erste Frage, bevor es um Design oder Inhalte geht. Ob Website, Homepage, Webseite oder Internetseite: Gemeint ist dasselbe, und es gelten dieselben Preise. Die ehrliche Antwort lautet: Es kommt darauf an. In diesem Artikel zeige ich, worauf es ankommt, welche Kosten einmalig und welche laufend anfallen und welche Fragen Sie jedem Anbieter stellen sollten, egal ob Sie es Website oder Homepage nennen.</p>
 
 <h2 id="preisfaktoren">Was bestimmt den Preis einer Website?</h2>
 <p>Fünf Dinge machen den Unterschied:</p>
@@ -57,6 +63,16 @@ const article = `
   <li><strong>Änderungen:</strong> neue Öffnungszeiten, neue Leistungen, neue Fotos</li>
 </ul>
 <p>Bei Niktos ist das nach dem Launch geregelt: Im Care-Paket ${care} kümmere ich mich um Hosting, Domain, SSL, Updates, Backups und kleine Änderungen per WhatsApp. Größere Erweiterungen bekommen Sie als kleines Festpreis-Angebot. So haben Sie nach dem Start einen Ansprechpartner statt mehrerer Dienstleister. Mehr dazu auf der Seite <a href="/wartung-hosting/">Wartung & Hosting</a>.</p>
+
+<h2 id="im-jahr">Was kostet eine Homepage im Jahr?</h2>
+<p>Eine Homepage kostet bei Niktos im laufenden Betrieb <strong>ab ${eur(year)} im Jahr</strong> (Care-Paket ab ${site.care.price} € im Monat). Darin sind Hosting, Domain, SSL, Updates, Backups und kleine Änderungen enthalten. Im ersten Jahr kommt einmalig der Festpreis für die Erstellung dazu:</p>
+<table class="ptable">
+  <thead><tr><th>Paket</th><th>Erstes Jahr</th><th>Ab dem zweiten Jahr</th></tr></thead>
+  <tbody>
+${[L, B, D].map((p) => `    <tr><th scope="row">${p.name}</th><td data-l="Erstes Jahr">ab ${first(p)} (${eur(p.price)} + ${eur(year)})</td><td data-l="Ab dem zweiten Jahr">ab ${eur(year)}</td></tr>`).join('\n')}
+  </tbody>
+</table>
+<p>Ein Onlineshop oder ein Buchungssystem ist nicht in diesen Paketen enthalten. Dafür bekommen Sie nach einem kurzen Gespräch ein eigenes Festpreis-Angebot.</p>
 
 <h2 id="pakete">Die drei Pakete im Überblick</h2>
 <p>Die Preise sind Endpreise.${site.kleinunternehmer ? ' Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus.' : ''}</p>
@@ -112,7 +128,7 @@ const article = `
   <li>Wir sprechen kostenlos über Ihr Unternehmen und Ihr Ziel.</li>
   <li>Sie erhalten innerhalb von 24 Stunden (werktags) einen Festpreis, die Seitenstruktur und einen Zeitplan.</li>
 </ol>
-<p>Wie eine Website von Niktos aussieht und was drinsteckt, lesen Sie unter <a href="/webdesign-ludwigsburg/">Webdesign in Ludwigsburg</a>. Wenn Sie wissen möchten, wie Ihre Website bei Google sichtbar wird, lesen Sie <a href="/seo-ludwigsburg/">SEO in Ludwigsburg</a>.</p>
+<p>Wie eine Website von Niktos aussieht und was drinsteckt, lesen Sie unter <a href="/webdesign-ludwigsburg/">Website erstellen lassen in Ludwigsburg</a>. Wenn Sie wissen möchten, wie Ihre Website bei Google sichtbar wird, lesen Sie <a href="/seo-ludwigsburg/">SEO in Ludwigsburg</a>.</p>
 `;
 
 const words = article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -136,7 +152,7 @@ module.exports = {
   schema: [FAQ.schema, {
     '@type': 'BlogPosting', '@id': site.url + path + '#article',
     headline: H1, description: 'Was eine Website für Selbstständige und kleine Unternehmen kostet: Preisfaktoren, einmalige und laufende Kosten, Paketpreise und worauf Sie bei Angeboten achten sollten.',
-    image: { '@type': 'ImageObject', url: site.url + '/assets/img/og-blog-was-kostet-eine-website.jpg', width: 1200, height: 630 },
+    image: { '@type': 'ImageObject', url: site.url + '/assets/img/og-blog-was-kostet-eine-website.jpg', width: 1200, height: 630, ...C.imageRights() },
     datePublished: PUBLISHED + 'T09:00:00+01:00', dateModified: MODIFIED + 'T09:00:00+01:00',
     author: { '@id': site.url + '/#nikola-planinic' }, publisher: { '@id': site.url + '/#business' },
     mainEntityOfPage: { '@id': site.url + path + '#webpage' }, isPartOf: { '@id': site.url + '/blog/#blog' },
